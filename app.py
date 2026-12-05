@@ -64,9 +64,39 @@ def ai_tip(sid, s):
     if views<10: return "🤖 AI Tip: Few views. Share your shop link on WhatsApp Status + ask 3 friends to share. Add a clear photo of your best product."
     return "🤖 AI Tip: Good start! Reply fast on WhatsApp when customers message. Fast replies = more sales."
 
-# ===== AI - ENGLISH + SWAHILI + SHENG - WORKS FOR ALL SHOPS INCLUDING NEW ONES =====
+# ===== AI - GREETINGS + HELP + ENGLISH + SWAHILI + SHENG - WORKS FOR ALL SHOPS =====
 def ai_answer(question):
-    q = question.lower()
+    q = question.lower().strip()
+    q_clean = q.replace('!','').replace('?','').replace('.','').strip()
+    greetings = {
+        'hi': "Hi! 👋 Karibu Biashara Buddy! Unataka nini leo? Chakula, nywele, nguo, ama kitu ingine?",
+        'hello': "Hello! 👋 Welcome to Biashara Buddy! What are you looking for today? Food, hair, clothes, or something else?",
+        'hey': "Hey! 👋 Sasa! Uko poa? Niambie unataka nini - natakusaidia kupata duka bora Ruiru!",
+        'yo': "Yo! 👋 Mambo! Unadai nini leo? Chakula, braiding, viatu?",
+        'sasa': "Sasa! 👋 Poa sana! Karibu Biashara Buddy. Unataka nini leo? Nataka chapati? Braiding? Viatu?",
+        'mambo': "Mambo! 👋 Poa! Mimi ni Biashara Buddy AI. Niambie unataka nini - chakula, nywele, nguo?",
+        'vipi': "Vipi! 👋 Uko fiti? Unataka nikusaidie kupata nini leo Ruiru?",
+        'niaje': "Niaje! 👋 Poa! Unadai nini leo? Food, hair, ama clothes?",
+        'habari': "Habari! 👋 Karibu! Unataka chakula, kusuka nywele, nguo, ama kitu ingine?",
+        'salamu': "Salamu! 👋 Karibu sana! Niambie unahitaji nini leo?",
+        'good morning': "Good morning! ☀️ Karibu! Umeamka poa? Unataka breakfast kama chapati na chai, ama kitu ingine?",
+        'good afternoon': "Good afternoon! ☀️ Karibu! Unataka lunch? Chakula, ama unatafuta kitu ingine?",
+        'good evening': "Good evening! 🌙 Karibu! Unataka dinner, ama unatafuta duka ya kesho?",
+        'poa': "Poa! 👋 Sawa kabisa! Unataka nini leo? Niambie - chakula, nywele, viatu?",
+        'asante': "Karibu sana! 😊 Asante kwa kutumia Biashara Buddy. Kama unataka kitu ingine, niambie tu!",
+        'thank you': "You're welcome! 😊 Karibu sana! Need anything else? Chakula, nywele, nguo?",
+        'thanks': "Karibu! 😊 Anytime! Unataka kitu ingine?",
+        'bye': "Bye bye! 👋 Asante kwa kutembelea Biashara Buddy. Karibu tena! Shop Local, Support Local! 🇰🇪",
+        'kwaheri': "Kwaheri! 👋 Asante sana! Karibu tena Biashara Buddy!",
+    }
+    if q_clean in greetings:
+        return greetings[q_clean]
+    help_phrases = ['help', 'help me', 'saidia', 'nisaidie', 'unisaidie', 'i need help', 'i dont know', "i don't know", 'sijui', 'form', 'nataka kusaidiwa', 'help please', 'need help', 'can you help']
+    if q_clean in help_phrases or 'nisaidie' in q or 'saidia' in q:
+        return "Sawa, nikuhelp aje? 🤔<br><br>Niambie unataka nini:<br>1️⃣ 🍲 <b>Chakula</b> - kama chapati, mboga, mandazi?<br>2️⃣ 💇🏾‍♀️ <b>Nywele / Beauty</b> - kama braiding, nails, makeup?<br>3️⃣ 👟 <b>Nguo / Viatu</b> - kama dress, sneakers, jacket?<br>4️⃣ 💰 <b>Cheap / Bei poa</b> - unataka kitu ya bei rahisi?<br><br>Andika tu kama: <i>'Nataka chapati'</i> ama <i>'Nadai braiding'</i> - nitakuta duka bora!"
+    vague = ['i want something', 'nataka kitu', 'nadai kitu', 'something', 'kitu', 'anything', 'chochote', 'nini', 'what', 'what do you have', 'mnauza nini', 'mko na nini']
+    if q_clean in vague:
+        return "Sawa! 😊 Unataka kitu gani hasa?<br><br>We have:<br>🍲 Food - Chapati, Mboga<br>💇🏾‍♀️ Beauty - Braiding, Nails<br>👗 Fashion - Dress, Shoes<br><br>Niambie moja - e.g. <i>'Nataka food'</i> ama <i>'Nadai viatu'</i>"
     swahili_map = {
         'nataka': '', 'nadai': '', 'naomba': '', 'taka': '',
         'nywele': 'braiding', 'kusuka': 'braiding', 'suka': 'braiding',
@@ -74,7 +104,6 @@ def ai_answer(question):
         'bei': 'price', 'pesa': 'price', 'rahisi': 'cheap', 'bei gani': 'price',
         'viatu': 'shoes', 'nguo': 'dress', 'moko': 'shoes',
         'kucha': 'manicure', 'soko': 'market', 'duka': 'shop',
-        'nisaidie': 'help', 'saidie': 'help', 'form': 'help',
     }
     q_translated = q
     for sw, en in swahili_map.items():
@@ -83,21 +112,19 @@ def ai_answer(question):
     for s in shops:
         for p in s['products']:
             if p['name'].lower() in q or p['name'].lower() in q_translated or q_translated.strip() in p['name'].lower():
-                return f"✅ Ndio! {s['name']} iko na {p['name']} kwa Ksh {p['price']}. 📍 {s.get('location','Ruiru')} • {avg_stars(s['id'])} • Till: {s['till']} • Bonyeza View Shop ku-order!"
+                return f"✅ Ndio! {s['name']} iko na {p['name']} kwa Ksh {p['price']}. 📍 {s.get('location','Ruiru')} • {avg_stars(s['id'])} • Till: {s['till']} • Bonyeza View Shop ku-order! Unataka kitu ingine?"
         if s['name'].lower() in q or s['cat'].lower() in q_translated:
             prods = ", ".join([f"{x['name']} Ksh {x['price']}" for x in s['products']])
-            return f"✅ {s['name']} ({s['cat']}) - {s['desc']} 📍 {s.get('location','')} • Products: {prods}"
+            return f"✅ {s['name']} ({s['cat']}) - {s['desc']} 📍 {s.get('location','')} • Products: {prods} • Unataka ku-order gani?"
     if 'braiding' in q_translated or 'hair' in q_translated or 'salon' in q_translated or 'beauty' in q_translated:
-        return "💇🏾‍♀️ Kwa nywele / beauty, jaribu Neema Salon - Braiding Ksh 500, Manicure Ksh 300, Makeup Ksh 800. Ruiru Town, Opposite Equity Bank. Karibu!"
+        return "💇🏾‍♀️ Kwa nywele / beauty, jaribu Neema Salon - Braiding Ksh 500, Manicure Ksh 300, Makeup Ksh 800. Ruiru Town, Opposite Equity Bank. Karibu! Unataka ni-ku-book?"
     if 'food' in q_translated or 'chapati' in q_translated or 'mboga' in q_translated or 'eat' in q_translated:
-        return "🍲 Kwa chakula: Mama Oliech - Chapati x2 Ksh 100, Mandazi Ksh 60. Ama Mama Mboga - Tomatoes 1kg Ksh 120. Zote ziko Ruiru! Unataka gani?"
+        return "🍲 Kwa chakula: Mama Oliech - Chapati x2 Ksh 100, Mandazi Ksh 60. Ama Mama Mboga - Tomatoes 1kg Ksh 120. Zote ziko Ruiru! Unataka gani - chapati ama mboga?"
     if 'shoes' in q_translated or 'sneaker' in q_translated or 'dress' in q_translated or 'clothes' in q_translated:
-        return "👟 Kwa nguo / viatu: Kipchoge Shoes - Sneakers Ksh 1500. Zawadi Mitumba - Dress Ksh 500, Denim Jacket Ksh 800. Bei poa sana!"
+        return "👟 Kwa nguo / viatu: Kipchoge Shoes - Sneakers Ksh 1500. Zawadi Mitumba - Dress Ksh 500, Denim Jacket Ksh 800. Bei poa sana! Unataka viatu ama dress?"
     if 'cheap' in q_translated or 'price' in q_translated:
-        return "💰 Cheap kabisa: Sukuma Wiki Ksh 50 kwa Mama Mboga, na Chapati x2 Ksh 100 kwa Mama Oliech. Unataka chakula ama nguo?"
-    if 'hello' in q or 'hi' in q or 'help' in q_translated or 'sasa' in q or 'mambo' in q:
-        return "Sasa! 👋 Mimi ni Biashara Buddy AI. Niambie kama: 'Nataka chapati', 'Nadai braiding', 'Cheap food', 'Viatu'. Nitakuta duka bora kwa ajili yako!"
-    return "Nimepata maduka mengi! Jaribu kuandika: 'nataka braiding', 'nataka chapati', 'nadai viatu', 'cheap food'. Unataka nini leo? / What are you looking for today?"
+        return "💰 Cheap kabisa: Sukuma Wiki Ksh 50 kwa Mama Mboga, na Chapati x2 Ksh 100 kwa Mama Oliech. Unataka chakula ama nguo? Niambie budget yako!"
+    return "Nimepata maduka mengi! Jaribu kuandika: 'nataka braiding', 'nataka chapati', 'nadai viatu', 'cheap food'. Unataka nini leo? / What are you looking for today? Niambie nikuhelp!"
 def ai_description(business, product):
     b=business.lower()
     if 'salon' in b or 'braid' in b or 'beauty' in b: return f"✨ {business} - Best {product} in Ruiru! Quality service, fair prices, friendly staff. Walk-ins welcome. Book on WhatsApp today!"
@@ -115,9 +142,9 @@ def ai_page():
     ans=""; q=""
     if request.method=='POST':
         q=request.form.get('q',''); ans=ai_answer(q)
-    h=f"<div class='hero'><h1>🤖 Biashara Buddy AI</h1><p>Ask in English, Swahili or Sheng - Nitakusaidia! / I will help you!</p><div class='card'><div class='card-body'><form method='POST'><label>Ask AI...</label><input name='q' placeholder='e.g. Nataka chapati / I want braiding / Nadai viatu' value='{q}' required><button class='btn btn-dark' type='submit'>Ask AI ✨</button></form>"
+    h=f"<div class='hero'><h1>🤖 Biashara Buddy AI</h1><p>Ask in English, Swahili or Sheng - Sasa? Mambo? Nataka chapati? I will help!</p><div class='card'><div class='card-body'><form method='POST'><label>Ask AI...</label><input name='q' placeholder='e.g. Sasa / Help / Nataka chapati / I want braiding' value='{q}' required><button class='btn btn-dark' type='submit'>Ask AI ✨</button></form>"
     if ans: h+=f"<div class='ai-box'><b>🤖 AI:</b><br>{ans}</div>"
-    h+="<br><p><b>Try:</b> Nataka chapati • Nadai braiding • Niko na njaa • Viatu cheap • I want shoes</p><br><a class='btn btn-outline' href='/ai-description'>✍️ AI Description Writer for Owners →</a></div></div></div>"
+    h+="<br><p><b>Try:</b> Sasa • Mambo • Help • Saidia • Good morning • Nataka chapati • Nadai braiding • Bye</p><br><a class='btn btn-outline' href='/ai-description'>✍️ AI Description Writer for Owners →</a></div></div></div>"
     return page(h,'🤖 AI')
 
 @app.route('/ai-description', methods=['GET','POST'])
@@ -162,11 +189,11 @@ def home():
     q=request.args.get('q','').lower(); cat=request.args.get('cat','All'); f=shops
     if cat!='All': f=[s for s in f if s['cat']==cat]
     if q: f=[s for s in f if q in s['name'].lower() or q in s['desc'].lower() or any(q in p['name'].lower() for p in s['products'])]
-    h="<div class='hero'><div class='hero-card'><h1>Shop Ruiru.<br>Order on WhatsApp.<br>Pay with M-Pesa.</h1><p>🤖 AI Assistant (English + Swahili + Sheng) + Private Dashboard + Settings</p><form method='GET'><input class='search' name='q' placeholder='🔍 Search...' value='"+request.args.get('q','')+"'></form><div class='cats'>"
+    h="<div class='hero'><div class='hero-card'><h1>Shop Ruiru.<br>Order on WhatsApp.<br>Pay with M-Pesa.</h1><p>🤖 AI Assistant (English + Swahili + Sheng + Greetings + Help) + Private Dashboard + Settings</p><form method='GET'><input class='search' name='q' placeholder='🔍 Search...' value='"+request.args.get('q','')+"'></form><div class='cats'>"
     for c in ['All','Food','Beauty','Fashion','Services']:
         a=' active' if c==cat else ''
         h+="<a class='cat"+a+"' href='/?cat="+c+"'>"+c+"</a>"
-    h+="</div></div><p><b>"+str(len(f))+" shops</b> • 📍 Locations • ⭐ Ratings • 📸 Photos on every shop • 🤖 AI</p><a class='btn btn-dark' href='/ai' style='max-width:320px'>🤖 Ask AI - Nataka chapati? →</a></div><div class='grid'>"
+    h+="</div></div><p><b>"+str(len(f))+" shops</b> • 📍 Locations • ⭐ Ratings • 📸 Photos on every shop • 🤖 AI</p><a class='btn btn-dark' href='/ai' style='max-width:320px'>🤖 Ask AI - Sasa? Help? →</a></div><div class='grid'>"
     for s in f:
         h+="<div class='card'><img src='"+s.get('img',DEFAULT_IMG)+"'><div class='card-body'><span class='badge'>"+s['cat']+"</span> <span style='float:right'>"+avg_stars(s['id'])+"</span><h2>"+s['emoji']+" "+s['name']+"</h2><p>"+s['desc']+"</p><p>📍 "+s.get('location','Ruiru')+"</p><p><small>👀 "+str(s.get('views',0))+" views • Till: "+s['till']+"</small></p><a class='btn' href='/shop/"+str(s['id'])+"'>View Shop →</a></div></div>"
     h+="</div>"
