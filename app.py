@@ -3,7 +3,7 @@ from flask import Flask, request, redirect, url_for
 app = Flask(__name__)
 
 DEFAULT_IMG = "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800"
-IMGS = {"Beauty":"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800","Food":"https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800","Fashion":"https://images.unsplash.com/photo-1445205170230-053b83016050?w=800","Services":"https://images.unsplash.com/photo-1581292777908-2c1e5b4b2e2a?w=800","Cyber":"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800"}
+IMGS = {"Beauty":"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800","Food":"https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800","Fashion":"https://images.unsplash.com/photo-1445205170230-053b83016050?w=800","Services":"https://images.unsplash.com/photo-1581292777908-2c1e5b4b2e2a?w=800"}
 def get_img(field, fallback):
     f = request.files.get(field)
     if f and f.filename != "":
@@ -22,7 +22,6 @@ shops = [
  {"id":2,"name":"Mama Mboga Fresh","cat":"Food","owner":"Mama Njeri","whatsapp":"254722111222","till":"234567","pin":"1234","location":"Ruiru Market, Stall 12","desc":"Fresh vegetables daily, Ruiru Market","emoji":"🥬","img":"https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800","views":41,"products":[{"name":"Sukuma Wiki","price":50,"img":"https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800"},{"name":"Tomatoes 1kg","price":120,"img":"https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=800"},{"name":"Onions 1kg","price":100,"img":"https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800"}]},
  {"id":3,"name":"Kipchoge Shoes","cat":"Fashion","owner":"Kipchoge","whatsapp":"254733333444","till":"345678","pin":"1234","location":"Kamakwa Market, Ruiru","desc":"Quality shoes, Kamakwa Market","emoji":"👟","img":"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800","views":18,"products":[{"name":"Sneakers","price":1500,"img":"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800"},{"name":"Official Shoes","price":2000,"img":"https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=800"},{"name":"Sandals","price":700,"img":"https://images.unsplash.com/photo-1603487742131-4160ec999306?w=800"}]},
  {"id":4,"name":"Mama Oliech Chapati","cat":"Food","owner":"Mama Oliech","whatsapp":"254744555666","till":"456789","pin":"1234","location":"Ruiru Stage, Near Stage","desc":"Hot chapatis & mandazi, Ruiru Stage","emoji":"🫓","img":"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800","views":35,"products":[{"name":"Chapati x2","price":100,"img":"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800"},{"name":"Mandazi x3","price":60,"img":"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800"},{"name":"Tea + Chapati","price":150,"img":"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=800"}]},
- {"id":5,"name":"Ruiru Cyber Hub","cat":"Services","owner":"Brian","whatsapp":"254755666777","till":"567890","pin":"1234","location":"Ruiru Town, 2nd Floor, Biashara Plaza","desc":"Printing, KRA, HELB, CVs, Cyber Services in 10 mins","emoji":"🖨️","img":"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800","views":12,"products":[{"name":"Printing 10 pages","price":100,"img":"https://images.unsplash.com/photo-1562654501-a0ccc0fc3a56?w=800"},{"name":"CV Design","price":300,"img":"https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800"},{"name":"KRA / HELB Services","price":200,"img":"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800"}]},
  {"id":6,"name":"Zawadi Mitumba","cat":"Fashion","owner":"Zawadi","whatsapp":"254766777888","till":"678901","pin":"1234","location":"Githurai, Near Market","desc":"Trendy mitumba, Githurai side","emoji":"👗","img":"https://images.unsplash.com/photo-1445205170230-053b83016050?w=800","views":29,"products":[{"name":"Denim Jacket","price":800,"img":"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800"},{"name":"Dress","price":500,"img":"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800"},{"name":"T-Shirt","price":300,"img":"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800"}]},
 ]
 sales = [
@@ -30,7 +29,6 @@ sales = [
  {"shop_id":1,"shop":"Neema Salon","product":"Braiding","price":500,"date":"Today","buyer":"Customer from Githurai"},
  {"shop_id":3,"shop":"Kipchoge Shoes","product":"Sneakers","price":1500,"date":"Today","buyer":"Customer from Ruiru"},
  {"shop_id":4,"shop":"Mama Oliech Chapati","product":"Chapati x2","price":100,"date":"Yesterday","buyer":"Customer from Ruiru"},
- {"shop_id":5,"shop":"Ruiru Cyber Hub","product":"CV Design","price":300,"date":"Today","buyer":"Customer from Ruiru"},
 ]
 reviews = [
  {"shop_id":1,"name":"Achieng","stars":5,"comment":"Best braiding in Ruiru! Neema is so good."},
@@ -38,16 +36,16 @@ reviews = [
  {"shop_id":2,"name":"Wanjiru","stars":5,"comment":"Fresh mboga every morning, I love it."},
  {"shop_id":4,"name":"Otis","stars":5,"comment":"Chapati soft and hot. 10/10"},
  {"shop_id":3,"name":"Brian","stars":4,"comment":"Shoes are original, good price."},
- {"shop_id":5,"name":"Mary","stars":5,"comment":"Printed my CV in 5 mins! Very fast cyber."},
 ]
+app_settings = {"language":"English","theme":"Light","notifications":"On"}
 
-CSS = "<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');*{box-sizing:border-box}body{font-family:Inter,Arial,sans-serif;margin:0;background:#f6f7fb;color:#0f172a}header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;padding:12px 0}header a{color:#0f172a;text-decoration:none;font-weight:700}.top{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.logo{font-size:20px;font-weight:800}.logo span{color:#16a34a}.menu{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.menu a{padding:9px 14px;border-radius:999px;font-size:14px}.menu a.active{background:#0f172a;color:white}.hero{max-width:1100px;margin:0 auto;padding:22px 16px 10px}.hero-card{background:linear-gradient(135deg,#0f172a,#14532d 60%,#16a34a);color:white;border-radius:24px;padding:26px}.hero-card h1{font-size:30px;line-height:1.1;margin:0}.hero-card p{opacity:0.85}.search{width:100%;padding:15px 16px;border:1px solid #e2e8f0;border-radius:999px;font-size:16px;margin:16px 0;background:white}.cats{display:flex;gap:8px;flex-wrap:wrap}.cat{background:white;padding:10px 18px;border-radius:999px;text-decoration:none;color:#0f172a;font-weight:600;border:1px solid #e2e8f0}.cat.active{background:#0f172a;color:white}.grid{max-width:1100px;margin:16px auto;padding:0 16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:500px){.grid{grid-template-columns:1fr}.hero-card h1{font-size:25px}}.card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.06)}.card img{width:100%;height:180px;object-fit:cover;display:block}.card-body{padding:16px}.badge{background:#dcfce7;color:#166534;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700}.price{font-size:20px;font-weight:800}.btn{background:#25D366;color:white;padding:13px 16px;border-radius:14px;text-decoration:none;display:block;text-align:center;font-weight:700;margin-top:10px;border:none;width:100%;cursor:pointer}.btn-dark{background:#0f172a}.btn-outline{background:white;border:2px solid #0f172a;color:#0f172a}.btn-mpesa{background:#f0fdf4;border:2px solid #22c55e;color:#166534}.upload-box{border:2px dashed #cbd5e1;border-radius:16px;padding:16px;text-align:center;background:#f8fafc}.upload-btn{display:inline-block;background:#0f172a;color:white;padding:12px 18px;border-radius:999px;font-weight:700;margin:6px;cursor:pointer}.upload-btn.green{background:#16a34a}.stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:15px 0}@media(max-width:500px){.stat-grid{grid-template-columns:1fr}}.stat{background:white;padding:18px;border-radius:18px;text-align:center}.stat b{font-size:24px;display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{background:white;padding:12px 18px;border-radius:999px;text-decoration:none;color:#0f172a;font-weight:700;border:1px solid #e2e8f0}.tab.active{background:#0f172a;color:white}.review{background:#f8fafc;padding:14px;border-radius:14px;margin:10px 0}.lock{background:#fef3c7;border:2px solid #f59e0b;padding:14px;border-radius:14px}.catchy{background:linear-gradient(90deg,#0f172a,#16a34a);color:white;text-align:center;padding:22px 16px;border-radius:20px;margin:20px 16px;font-weight:800;font-size:18px}input,textarea,select{width:100%;padding:14px;margin:8px 0;border:1px solid #e2e8f0;border-radius:14px;font-size:15px}label{font-weight:600;font-size:14px}small{color:#64748b}footer{text-align:center;padding:10px 16px 24px;color:#64748b}footer a{color:#16a34a;font-weight:700}#preview{width:100%;max-height:220px;object-fit:cover;border-radius:14px;display:none;margin-top:10px}</style>"
+CSS = "<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');*{box-sizing:border-box}body{font-family:Inter,Arial,sans-serif;margin:0;background:#f6f7fb;color:#0f172a}header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;padding:12px 0}header a{color:#0f172a;text-decoration:none;font-weight:700}.top{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.logo{font-size:20px;font-weight:800}.logo span{color:#16a34a}.menu{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.menu a{padding:9px 14px;border-radius:999px;font-size:14px}.menu a.active{background:#0f172a;color:white}.hero{max-width:1100px;margin:0 auto;padding:22px 16px 10px}.hero-card{background:linear-gradient(135deg,#0f172a,#14532d 60%,#16a34a);color:white;border-radius:24px;padding:26px}.hero-card h1{font-size:30px;line-height:1.1;margin:0}.hero-card p{opacity:0.85}.search{width:100%;padding:15px 16px;border:1px solid #e2e8f0;border-radius:999px;font-size:16px;margin:16px 0;background:white}.cats{display:flex;gap:8px;flex-wrap:wrap}.cat{background:white;padding:10px 18px;border-radius:999px;text-decoration:none;color:#0f172a;font-weight:600;border:1px solid #e2e8f0}.cat.active{background:#0f172a;color:white}.grid{max-width:1100px;margin:16px auto;padding:0 16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:500px){.grid{grid-template-columns:1fr}.hero-card h1{font-size:25px}}.card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.06)}.card img{width:100%;height:180px;object-fit:cover;display:block}.card-body{padding:16px}.badge{background:#dcfce7;color:#166534;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700}.price{font-size:20px;font-weight:800}.btn{background:#25D366;color:white;padding:13px 16px;border-radius:14px;text-decoration:none;display:block;text-align:center;font-weight:700;margin-top:10px;border:none;width:100%;cursor:pointer}.btn-dark{background:#0f172a}.btn-outline{background:white;border:2px solid #0f172a;color:#0f172a}.btn-mpesa{background:#f0fdf4;border:2px solid #22c55e;color:#166534}.btn-red{background:#ef4444}.upload-box{border:2px dashed #cbd5e1;border-radius:16px;padding:16px;text-align:center;background:#f8fafc}.upload-btn{display:inline-block;background:#0f172a;color:white;padding:12px 18px;border-radius:999px;font-weight:700;margin:6px;cursor:pointer}.upload-btn.green{background:#16a34a}.stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:15px 0}@media(max-width:500px){.stat-grid{grid-template-columns:1fr}}.stat{background:white;padding:18px;border-radius:18px;text-align:center}.stat b{font-size:24px;display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{background:white;padding:12px 18px;border-radius:999px;text-decoration:none;color:#0f172a;font-weight:700;border:1px solid #e2e8f0}.tab.active{background:#0f172a;color:white}.review{background:#f8fafc;padding:14px;border-radius:14px;margin:10px 0}.lock{background:#fef3c7;border:2px solid #f59e0b;padding:14px;border-radius:14px}.catchy{background:linear-gradient(90deg,#0f172a,#16a34a);color:white;text-align:center;padding:22px 16px;border-radius:20px;margin:20px 16px;font-weight:800;font-size:18px}.ai-box{background:#f0fdf4;border:2px solid #22c55e;padding:16px;border-radius:14px;margin:12px 0}input,textarea,select{width:100%;padding:14px;margin:8px 0;border:1px solid #e2e8f0;border-radius:14px;font-size:15px}label{font-weight:600;font-size:14px}small{color:#64748b}footer{text-align:center;padding:10px 16px 24px;color:#64748b}footer a{color:#16a34a;font-weight:700}#preview{width:100%;max-height:220px;object-fit:cover;border-radius:14px;display:none;margin-top:10px}</style>"
 def MENU(active):
     def a(url, txt):
         cls=' active' if active==txt else ''
         return f"<a class='{cls}' href='{url}'>{txt}</a>"
-    return f"<header><div class='top'><a class='logo' href='/'>🛍️ Biashara <span>Buddy</span></a><nav class='menu'>{a('/','🏠 Home')}{a('/dashboard','🔒 My Dashboard')}{a('/create','+ Create Shop')}{a('/privacy','📜 Privacy')}</nav></div></header>"
-FOOTER = "<div class='catchy'>✨ Biashara Buddy — Where Ruiru Shops Shine, Customers Trust, and Business Grows! 🇰🇪<br><small style='color:white;opacity:0.85'>Shop Local. Support Local. Grow Local.</small></div><footer><a href='/privacy'>📜 Privacy Policy</a> • <a href='/dashboard'>🔒 My Dashboard</a> • Made in Ruiru, Kenya 🇰🇪 • Biashara Buddy</footer>"
+    return f"<header><div class='top'><a class='logo' href='/'>🛍️ Biashara <span>Buddy</span></a><nav class='menu'>{a('/','🏠 Home')}{a('/ai','🤖 AI')}{a('/dashboard','🔒 My Dashboard')}{a('/create','+ Create Shop')}{a('/settings','⚙️ Settings')}{a('/privacy','📜 Privacy')}</nav></div></header>"
+FOOTER = "<div class='catchy'>✨ Biashara Buddy — Where Ruiru Shops Shine, Customers Trust, and Business Grows! 🇰🇪<br><small style='color:white;opacity:0.85'>Shop Local. Support Local. Grow Local.</small></div><footer><a href='/privacy'>📜 Privacy Policy</a> • <a href='/settings'>⚙️ Settings</a> • <a href='/ai'>🤖 AI Assistant</a> • Made in Ruiru, Kenya 🇰🇪</footer>"
 JS = "<script>function showPreview(input){var f=input.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){var img=document.getElementById('preview');img.src=e.target.result;img.style.display='block';};r.readAsDataURL(f);}</script>"
 def page(c, active='🏠 Home'):
     return "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width, initial-scale=1'><title>Biashara Buddy</title>" + CSS + "</head><body>" + MENU(active) + c + FOOTER + JS + "</body></html>"
@@ -58,22 +56,117 @@ def avg_stars(sid):
     return f"⭐ {avg:.1f} ({len(rs)} reviews)"
 def maps_link(loc):
     return "https://www.google.com/maps/search/?api=1&query=" + loc.replace(' ','+').replace(',','%2C')
+def ai_tip(sid, s):
+    my_sales=[x for x in sales if x.get('shop_id')==sid]
+    views=s.get('views',0)
+    if views>30 and len(my_sales)<2: return "🤖 AI Tip: Many people view your shop but few buy. Try adding better photos, or lower your price by Ksh 50-100. Also share on WhatsApp Status today!"
+    if len(my_sales)>=3: return "🤖 AI Tip: Great! You are selling well. Add 1 more product this week to sell even more. Customers love new stock."
+    if views<10: return "🤖 AI Tip: Few views. Share your shop link on WhatsApp Status + ask 3 friends to share. Add a clear photo of your best product."
+    return "🤖 AI Tip: Good start! Reply fast on WhatsApp when customers message. Fast replies = more sales."
+
+# ===== AI - ENGLISH + SWAHILI + SHENG - WORKS FOR ALL SHOPS INCLUDING NEW ONES =====
+def ai_answer(question):
+    q = question.lower()
+    swahili_map = {
+        'nataka': '', 'nadai': '', 'naomba': '', 'taka': '',
+        'nywele': 'braiding', 'kusuka': 'braiding', 'suka': 'braiding',
+        'chakula': 'food', 'njaa': 'food', 'niko na njaa': 'food', 'kula': 'food',
+        'bei': 'price', 'pesa': 'price', 'rahisi': 'cheap', 'bei gani': 'price',
+        'viatu': 'shoes', 'nguo': 'dress', 'moko': 'shoes',
+        'kucha': 'manicure', 'soko': 'market', 'duka': 'shop',
+        'nisaidie': 'help', 'saidie': 'help', 'form': 'help',
+    }
+    q_translated = q
+    for sw, en in swahili_map.items():
+        if sw in q_translated:
+            q_translated = q_translated.replace(sw, en)
+    for s in shops:
+        for p in s['products']:
+            if p['name'].lower() in q or p['name'].lower() in q_translated or q_translated.strip() in p['name'].lower():
+                return f"✅ Ndio! {s['name']} iko na {p['name']} kwa Ksh {p['price']}. 📍 {s.get('location','Ruiru')} • {avg_stars(s['id'])} • Till: {s['till']} • Bonyeza View Shop ku-order!"
+        if s['name'].lower() in q or s['cat'].lower() in q_translated:
+            prods = ", ".join([f"{x['name']} Ksh {x['price']}" for x in s['products']])
+            return f"✅ {s['name']} ({s['cat']}) - {s['desc']} 📍 {s.get('location','')} • Products: {prods}"
+    if 'braiding' in q_translated or 'hair' in q_translated or 'salon' in q_translated or 'beauty' in q_translated:
+        return "💇🏾‍♀️ Kwa nywele / beauty, jaribu Neema Salon - Braiding Ksh 500, Manicure Ksh 300, Makeup Ksh 800. Ruiru Town, Opposite Equity Bank. Karibu!"
+    if 'food' in q_translated or 'chapati' in q_translated or 'mboga' in q_translated or 'eat' in q_translated:
+        return "🍲 Kwa chakula: Mama Oliech - Chapati x2 Ksh 100, Mandazi Ksh 60. Ama Mama Mboga - Tomatoes 1kg Ksh 120. Zote ziko Ruiru! Unataka gani?"
+    if 'shoes' in q_translated or 'sneaker' in q_translated or 'dress' in q_translated or 'clothes' in q_translated:
+        return "👟 Kwa nguo / viatu: Kipchoge Shoes - Sneakers Ksh 1500. Zawadi Mitumba - Dress Ksh 500, Denim Jacket Ksh 800. Bei poa sana!"
+    if 'cheap' in q_translated or 'price' in q_translated:
+        return "💰 Cheap kabisa: Sukuma Wiki Ksh 50 kwa Mama Mboga, na Chapati x2 Ksh 100 kwa Mama Oliech. Unataka chakula ama nguo?"
+    if 'hello' in q or 'hi' in q or 'help' in q_translated or 'sasa' in q or 'mambo' in q:
+        return "Sasa! 👋 Mimi ni Biashara Buddy AI. Niambie kama: 'Nataka chapati', 'Nadai braiding', 'Cheap food', 'Viatu'. Nitakuta duka bora kwa ajili yako!"
+    return "Nimepata maduka mengi! Jaribu kuandika: 'nataka braiding', 'nataka chapati', 'nadai viatu', 'cheap food'. Unataka nini leo? / What are you looking for today?"
+def ai_description(business, product):
+    b=business.lower()
+    if 'salon' in b or 'braid' in b or 'beauty' in b: return f"✨ {business} - Best {product} in Ruiru! Quality service, fair prices, friendly staff. Walk-ins welcome. Book on WhatsApp today!"
+    if 'mboga' in b or 'food' in b or 'chapati' in b: return f"🍲 {business} - Fresh & hot {product} daily in Ruiru! Clean, tasty, affordable. Order now on WhatsApp!"
+    if 'shoe' in b or 'mitumba' in b or 'fashion' in b: return f"👗 {business} - Trendy {product} at best prices in Ruiru! Original quality, new stock every week. Order on WhatsApp!"
+    return f"🏪 {business} - Best {product} in Ruiru! Quality, affordable prices, fast service. Order now on WhatsApp!"
 
 @app.route('/privacy')
 def privacy():
-    h="<div class='hero'><h1>📜 Privacy Policy - Biashara Buddy</h1><div class='card'><div class='card-body'><p><b>Last Updated:</b> December 2026</p><h3>1. What We Collect</h3><p>We collect only what you give us: Business name, WhatsApp number, location, product photos, prices, and M-Pesa Till number. Customers give their name and comment when they rate.</p><h3>2. What We NEVER Share</h3><p>Your private dashboard, your sales, your views, and your PIN are <b>NEVER</b> shown to other owners or customers. Only you with your PIN can see them.</p><h3>3. How We Use Your Info</h3><p>Your shop name, photos, location, and WhatsApp are shown to customers so they can find and order from you. Your PIN and sales are kept private.</p><h3>4. Your Photos</h3><p>Photos you upload are used only to show your products to customers. We do not sell your photos.</p><h3>5. Your Control</h3><p>You can ask us to delete your shop at any time. Keep your PIN secret like your M-Pesa PIN. Do not share it.</p><h3>6. Contact</h3><p>Questions? Message us on WhatsApp via your shop page. Made in Ruiru, Kenya 🇰🇪</p><p>By creating a shop and ticking the box, you agree to this Privacy Policy.</p><a class='btn btn-dark' href='/create'>I Agree - Create My Shop</a></div></div></div>"
+    h="<div class='hero'><h1>📜 Privacy Policy</h1><div class='card'><div class='card-body'><p><b>Last Updated:</b> December 2026</p><h3>1. What We Collect</h3><p>Business name, WhatsApp, location, product photos, prices, M-Pesa Till. Customers give name + comment when rating.</p><h3>2. What We NEVER Share</h3><p>Your private dashboard, sales, views, PIN are NEVER shown to others. Only you with PIN can see them.</p><h3>3. How We Use Info</h3><p>Shop name, photos, location, WhatsApp shown to customers so they can order. PIN & sales kept private.</p><h3>4. Your Control</h3><p>You can edit or delete your shop in Settings at any time. Keep PIN secret like M-Pesa PIN.</p><p>By creating a shop you agree to this Policy.</p><a class='btn btn-dark' href='/create'>I Agree - Create My Shop</a></div></div></div>"
     return page(h,'📜 Privacy')
+
+@app.route('/ai', methods=['GET','POST'])
+def ai_page():
+    ans=""; q=""
+    if request.method=='POST':
+        q=request.form.get('q',''); ans=ai_answer(q)
+    h=f"<div class='hero'><h1>🤖 Biashara Buddy AI</h1><p>Ask in English, Swahili or Sheng - Nitakusaidia! / I will help you!</p><div class='card'><div class='card-body'><form method='POST'><label>Ask AI...</label><input name='q' placeholder='e.g. Nataka chapati / I want braiding / Nadai viatu' value='{q}' required><button class='btn btn-dark' type='submit'>Ask AI ✨</button></form>"
+    if ans: h+=f"<div class='ai-box'><b>🤖 AI:</b><br>{ans}</div>"
+    h+="<br><p><b>Try:</b> Nataka chapati • Nadai braiding • Niko na njaa • Viatu cheap • I want shoes</p><br><a class='btn btn-outline' href='/ai-description'>✍️ AI Description Writer for Owners →</a></div></div></div>"
+    return page(h,'🤖 AI')
+
+@app.route('/ai-description', methods=['GET','POST'])
+def ai_desc_page():
+    out=""
+    if request.method=='POST': out=ai_description(request.form.get('business','My Shop'), request.form.get('product','Product'))
+    h=f"<div class='hero'><h1>✍️ AI Description Writer</h1><p>For owners - AI writes your shop description!</p><div class='card'><div class='card-body'><form method='POST'><label>Business Name</label><input name='business' placeholder='e.g. Neema Salon'><label>What do you sell?</label><input name='product' placeholder='e.g. Braiding'><button class='btn btn-dark' type='submit'>Generate With AI ✨</button></form>"
+    if out: h+=f"<div class='ai-box'><b>🤖 AI Wrote:</b><br>{out}<br><br><small>Copy this and paste it when you create your shop!</small></div>"
+    h+="</div></div></div>"
+    return page(h,'🤖 AI')
+
+@app.route('/settings', methods=['GET','POST'])
+def settings():
+    msg=""
+    if request.method=='POST' and request.form.get('app_setting')=='1':
+        app_settings['language']=request.form.get('language','English')
+        app_settings['theme']=request.form.get('theme','Light')
+        app_settings['notifications']=request.form.get('notifications','On')
+        msg="✅ App Settings Saved!"
+    if request.method=='POST' and request.form.get('shop_setting')=='1':
+        try: sid=int(request.form.get('shop_id','0'))
+        except: sid=0
+        s=next((x for x in shops if x['id']==sid),None)
+        if s and request.form.get('pin','')==s.get('pin','1234'):
+            if request.form.get('action')=='delete':
+                shops.remove(s); return redirect('/')
+            if request.form.get('new_name','').strip(): s['name']=request.form.get('new_name')
+            if request.form.get('new_location','').strip(): s['location']=request.form.get('new_location')
+            if request.form.get('new_till','').strip(): s['till']=request.form.get('new_till')
+            if request.form.get('new_pin','').strip(): s['pin']=request.form.get('new_pin')
+            msg=f"✅ Shop Settings Saved for {s['name']}!"
+        else: msg="❌ Wrong PIN - Shop Settings NOT saved."
+    opts=""
+    for s in shops: opts+=f"<option value='{s['id']}'>{s['name']} - {s['owner']}</option>"
+    h=f"<div class='hero'><h1>⚙️ Settings</h1><p style='color:green;font-weight:700'>{msg}</p>"
+    h+=f"<div class='card'><div class='card-body'><h3>📱 App Settings (For Everyone)</h3><form method='POST'><input type='hidden' name='app_setting' value='1'><label>Language</label><select name='language'><option {'selected' if app_settings['language']=='English' else ''}>English</option><option {'selected' if app_settings['language']=='Swahili' else ''}>Swahili</option><option {'selected' if app_settings['language']=='Sheng' else ''}>Sheng</option></select><label>Theme</label><select name='theme'><option {'selected' if app_settings['theme']=='Light' else ''}>Light</option><option {'selected' if app_settings['theme']=='Dark' else ''}>Dark</option><option {'selected' if app_settings['theme']=='Green' else ''}>Green</option></select><label>Notifications</label><select name='notifications'><option {'selected' if app_settings['notifications']=='On' else ''}>On</option><option {'selected' if app_settings['notifications']=='Off' else ''}>Off</option></select><p><small>Current: Language: {app_settings['language']} • Theme: {app_settings['theme']} • Notifications: {app_settings['notifications']}</small></p><button class='btn btn-dark' type='submit'>Save App Settings</button></form></div></div>"
+    h+=f"<div class='card' style='margin-top:16px'><div class='card-body'><h3>🏪 My Shop Settings (Private - PIN Required)</h3><form method='POST'><input type='hidden' name='shop_setting' value='1'><label>Choose Your Shop</label><select name='shop_id'>{opts}</select><label>Enter Your PIN</label><input name='pin' type='password' placeholder='Your PIN' required><label>New Shop Name</label><input name='new_name' placeholder='Leave blank if no change'><label>New Location</label><input name='new_location' placeholder='Leave blank if no change'><label>New M-Pesa Till</label><input name='new_till' placeholder='Leave blank if no change'><label>Change PIN (New PIN)</label><input name='new_pin' placeholder='e.g. 7777 - Leave blank to keep old PIN' maxlength='4'><button class='btn btn-dark' type='submit' name='action' value='save'>💾 Save Shop Settings</button><button class='btn btn-red' type='submit' name='action' value='delete' onclick=\"return confirm('Are you sure? This will DELETE your shop forever!')\">🗑️ Delete My Shop</button></form><p><small>Only owner with correct PIN can edit or delete. Others are blocked.</small></p></div></div></div>"
+    return page(h,'⚙️ Settings')
 
 @app.route('/')
 def home():
     q=request.args.get('q','').lower(); cat=request.args.get('cat','All'); f=shops
     if cat!='All': f=[s for s in f if s['cat']==cat]
     if q: f=[s for s in f if q in s['name'].lower() or q in s['desc'].lower() or any(q in p['name'].lower() for p in s['products'])]
-    h="<div class='hero'><div class='hero-card'><h1>Shop Ruiru.<br>Order on WhatsApp.<br>Pay with M-Pesa.</h1><p>Customers see shops. Owners see ONLY their own private dashboard.</p><form method='GET'><input class='search' name='q' placeholder='🔍 Search...' value='"+request.args.get('q','')+"'></form><div class='cats'>"
+    h="<div class='hero'><div class='hero-card'><h1>Shop Ruiru.<br>Order on WhatsApp.<br>Pay with M-Pesa.</h1><p>🤖 AI Assistant (English + Swahili + Sheng) + Private Dashboard + Settings</p><form method='GET'><input class='search' name='q' placeholder='🔍 Search...' value='"+request.args.get('q','')+"'></form><div class='cats'>"
     for c in ['All','Food','Beauty','Fashion','Services']:
         a=' active' if c==cat else ''
         h+="<a class='cat"+a+"' href='/?cat="+c+"'>"+c+"</a>"
-    h+="</div></div><p><b>"+str(len(f))+" shops</b> • 📍 Locations • ⭐ Ratings • 📸 Photos on every shop</p></div><div class='grid'>"
+    h+="</div></div><p><b>"+str(len(f))+" shops</b> • 📍 Locations • ⭐ Ratings • 📸 Photos on every shop • 🤖 AI</p><a class='btn btn-dark' href='/ai' style='max-width:320px'>🤖 Ask AI - Nataka chapati? →</a></div><div class='grid'>"
     for s in f:
         h+="<div class='card'><img src='"+s.get('img',DEFAULT_IMG)+"'><div class='card-body'><span class='badge'>"+s['cat']+"</span> <span style='float:right'>"+avg_stars(s['id'])+"</span><h2>"+s['emoji']+" "+s['name']+"</h2><p>"+s['desc']+"</p><p>📍 "+s.get('location','Ruiru')+"</p><p><small>👀 "+str(s.get('views',0))+" views • Till: "+s['till']+"</small></p><a class='btn' href='/shop/"+str(s['id'])+"'>View Shop →</a></div></div>"
     h+="</div>"
@@ -91,7 +184,7 @@ def shop_page(shop_id):
         if comment: reviews.append({"shop_id":shop_id,"name":name,"stars":stars,"comment":comment})
         return redirect(url_for('shop_page', shop_id=shop_id))
     s['views']=s.get('views',0)+1
-    h="<div class='hero'><div class='hero-card'><h1>"+s['emoji']+" "+s['name']+"</h1><p>"+s['desc']+"</p><p>📍 <b>"+s.get('location','Ruiru')+"</b> • 👀 "+str(s.get('views',0))+" views</p><p>"+avg_stars(s['id'])+"</p><p><a href='"+maps_link(s.get('location','Ruiru'))+"' target='_blank' style='color:white;text-decoration:underline'>📍 Get Directions →</a></p><a class='btn' href='/dashboard?shop_id="+str(s['id'])+"' style='max-width:320px'>🔒 Owner Login - Add Product / View Sales</a></div><h3>Products ("+str(len(s['products']))+") - All with Photos 📸</h3></div><div class='grid'>"
+    h="<div class='hero'><div class='hero-card'><h1>"+s['emoji']+" "+s['name']+"</h1><p>"+s['desc']+"</p><p>📍 <b>"+s.get('location','Ruiru')+"</b> • 👀 "+str(s.get('views',0))+" views</p><p>"+avg_stars(s['id'])+"</p><p><a href='"+maps_link(s.get('location','Ruiru'))+"' target='_blank' style='color:white;text-decoration:underline'>📍 Get Directions →</a></p><a class='btn' href='/dashboard?shop_id="+str(s['id'])+"' style='max-width:320px'>🔒 Owner Login - Add Product / View Sales</a><a class='btn btn-dark' href='/settings' style='max-width:320px'>⚙️ Settings - Edit / Change PIN</a></div><h3>Products ("+str(len(s['products']))+") - All with Photos 📸</h3></div><div class='grid'>"
     for p in s['products']:
         link='/order/'+str(s['id'])+'/'+p['name'].replace(' ','-')
         h+="<div class='card'><img src='"+p.get('img',DEFAULT_IMG)+"'><div class='card-body'><b>"+p['name']+"</b><div class='price'>Ksh "+str(p['price'])+"</div><a class='btn' href='"+link+"'>💬 Order on WhatsApp</a><div class='btn btn-mpesa'>M-PESA Till: <b>"+s['till']+"</b></div></div></div>"
@@ -106,10 +199,9 @@ def shop_page(shop_id):
 def add_product(shop_id):
     s=next((x for x in shops if x['id']==shop_id),None)
     if not s: return redirect('/')
-    # PRIVATE CHECK: Must enter PIN first
-    pin = request.args.get('pin','') or request.form.get('pin','')
+    pin=request.args.get('pin','') or request.form.get('pin','')
     if pin != s.get('pin','1234'):
-        h="<div class='hero'><h1>🔒 Private - Add Product</h1><div class='lock'><b>Only the owner can add products.</b> Enter your PIN to continue.</div><div class='card'><div class='card-body'><form method='GET'><label>Enter Your Private PIN for "+s['name']+"</label><input name='pin' type='password' placeholder='e.g. 1234' required><button class='btn btn-dark' type='submit'>🔓 Unlock Add Product</button></form><p><small>Demo PIN = 1234. If wrong, you will stay locked.</small></p></div></div></div>"
+        h="<div class='hero'><h1>🔒 Private - Add Product</h1><div class='lock'><b>Only owner can add products.</b> Enter PIN.</div><div class='card'><div class='card-body'><form method='GET'><label>Enter PIN for "+s['name']+"</label><input name='pin' type='password' placeholder='e.g. 1234' required><button class='btn btn-dark' type='submit'>🔓 Unlock Add Product</button></form></div></div></div>"
         return page(h,'🔒 My Dashboard')
     if request.method=='POST' and request.form.get('name'):
         name=request.form.get('name','New Product')
@@ -118,7 +210,7 @@ def add_product(shop_id):
         img=get_img('photo', s.get('img',DEFAULT_IMG))
         s['products'].append({"name":name,"price":price,"img":img})
         return redirect(url_for('shop_page', shop_id=shop_id))
-    h="<div class='hero'><h1>➕ Add Product to "+s['name']+" (Private)</h1><p>✅ PIN verified. Only you can add here.</p><div class='card'><div class='card-body'><form method='POST' enctype='multipart/form-data'><input type='hidden' name='pin' value='"+pin+"'><label>Product Name</label><input name='name' placeholder='e.g. Knotless Braids' required><label>Price</label><input name='price' type='number' placeholder='500' required><label>Photo</label><div class='upload-box'><label class='upload-btn green' for='cam'>📸 Take Photo</label><input id='cam' type='file' name='photo' accept='image/*' capture='environment' onchange='showPreview(this)' style='display:none'><label class='upload-btn' for='file'>📁 Upload From Files</label><input id='file' type='file' name='photo' accept='image/*' onchange='showPreview(this)' style='display:none'><img id='preview'><input name='img' placeholder='OR paste link'></div><button class='btn btn-dark' type='submit'>Add Product - Show To Customers</button></form></div></div></div>"
+    h="<div class='hero'><h1>➕ Add Product to "+s['name']+" (Private)</h1><p>✅ PIN verified.</p><div class='card'><div class='card-body'><form method='POST' enctype='multipart/form-data'><input type='hidden' name='pin' value='"+pin+"'><label>Product Name</label><input name='name' placeholder='e.g. Knotless Braids' required><label>Price</label><input name='price' type='number' placeholder='500' required><label>Photo</label><div class='upload-box'><label class='upload-btn green' for='cam'>📸 Take Photo</label><input id='cam' type='file' name='photo' accept='image/*' capture='environment' onchange='showPreview(this)' style='display:none'><label class='upload-btn' for='file'>📁 Upload From Files</label><input id='file' type='file' name='photo' accept='image/*' onchange='showPreview(this)' style='display:none'><img id='preview'><input name='img' placeholder='OR paste link'></div><button class='btn btn-dark' type='submit'>Add Product</button></form></div></div></div>"
     return page(h,'🔒 My Dashboard')
 
 @app.route('/order/<int:shop_id>/<prod>')
@@ -147,16 +239,16 @@ def dashboard():
     s=next((x for x in shops if x['id']==sid),None)
     if not s: return redirect('/dashboard')
     if pin != s.get('pin','1234'):
-        h="<div class='hero'><div class='card'><div class='card-body'><h2>❌ Wrong PIN</h2><p>This dashboard is private to <b>"+s['name']+"</b>.</p><a class='btn btn-dark' href='/dashboard'>Try Again</a></div></div></div>"
+        h="<div class='hero'><div class='card'><div class='card-body'><h2>❌ Wrong PIN</h2><p>Private to <b>"+s['name']+"</b>.</p><a class='btn btn-dark' href='/dashboard'>Try Again</a></div></div></div>"
         return page(h,'🔒 My Dashboard')
     my_sales=[x for x in sales if x.get('shop_id')==sid]; my_reviews=[r for r in reviews if r['shop_id']==sid]
     total_today=sum(x['price'] for x in my_sales if x['date']=='Today'); total_all=sum(x['price'] for x in my_sales)
     base=f"/dashboard?shop_id={sid}&pin={pin}"
-    h=f"<div class='hero'><h1>🔒 {s['name']} - Private Dashboard</h1><p>Welcome <b>{s['owner']}</b> • 📍 {s.get('location','')} • Only YOU can see this.</p><div class='tabs'>"
+    h=f"<div class='hero'><h1>🔒 {s['name']} - Private Dashboard</h1><p>Welcome <b>{s['owner']}</b> • 📍 {s.get('location','')} • Only YOU can see this.</p><div class='ai-box'><b>{ai_tip(sid,s)}</b></div><div class='tabs'>"
     for t,label in [('overview','🏠 My Overview'),('views','👀 My Views'),('sales','🛒 My Sales'),('reviews','⭐ My Reviews')]:
         a=' active' if t==tab else ''
         h+=f"<a class='tab{a}' href='{base}&tab={t}'>{label}</a>"
-    h+=f"</div><a class='btn' href='/shop/{sid}/add-product?pin={pin}' style='max-width:320px'>➕ Add Product (Private - PIN Protected)</a>"
+    h+=f"</div><a class='btn' href='/shop/{sid}/add-product?pin={pin}' style='max-width:320px'>➕ Add Product (Private)</a><a class='btn btn-dark' href='/settings' style='max-width:320px'>⚙️ Settings - Change PIN / Edit Shop</a>"
     if tab=='overview':
         h+=f"<div class='stat-grid'><div class='stat'><b>👀 {s.get('views',0)}</b>My Views</div><div class='stat'><b>🛒 {len(my_sales)}</b>My Orders</div><div class='stat'><b>Ksh {total_all}</b>My Revenue</div></div><div class='card'><div class='card-body'><h3>What This Means</h3><p>👀 Views = People who opened YOUR shop only<br>🛒 Sales = People who bought from YOU only<br>⭐ Reviews = Comments for YOU only</p></div></div>"
     elif tab=='views':
@@ -186,7 +278,7 @@ def create():
         img=get_img('photo', IMGS.get(cat,DEFAULT_IMG))
         shops.append({"id":nid,"name":name,"cat":cat,"owner":name,"whatsapp":whatsapp,"till":till,"pin":pin,"location":loc,"desc":desc,"emoji":"🏪","img":img,"views":0,"products":[{"name":pn,"price":pp,"img":img}]})
         return redirect(f"/dashboard?shop_id={nid}&pin={pin}&tab=overview")
-    h="<div class='hero'><h1>Create Your Shop</h1><div class='card'><div class='card-body'><form method='POST' enctype='multipart/form-data'><label>Business Name</label><input name='name' placeholder='e.g. Neema Salon' required><label>Category</label><select name='cat'><option>Food</option><option>Beauty</option><option>Fashion</option><option>Services</option></select><label>📍 Business Location</label><input name='location' placeholder='e.g. Ruiru Town, Opposite Equity Bank' required><label>WhatsApp Number</label><input name='whatsapp' placeholder='254...' required><label>M-Pesa Till</label><input name='till' placeholder='e.g. 123456'><label>🔒 Set Your Private Dashboard PIN</label><input name='pin' placeholder='e.g. 1234' maxlength='4' required><small>Only YOU will know this PIN. Keep it secret like M-Pesa PIN.</small><label>Shop Photo - All Shops Now Have Photos 📸</label><div class='upload-box'><label class='upload-btn green' for='cam2'>📸 Take Photo</label><input id='cam2' type='file' name='photo' accept='image/*' capture='environment' onchange='showPreview(this)' style='display:none'><label class='upload-btn' for='file2'>📁 Upload From Files</label><input id='file2' type='file' name='photo' accept='image/*' onchange='showPreview(this)' style='display:none'><img id='preview'><input name='img' placeholder='OR paste photo link'></div><label>Describe business</label><textarea name='desc' placeholder='What do you sell?'></textarea><label>First Product</label><input name='product' placeholder='e.g. Braiding' required><label>Price</label><input name='price' type='number' placeholder='500' required><div style='background:#f0fdf4;padding:14px;border-radius:12px;margin:10px 0'><label style='display:flex;gap:8px;align-items:center'><input type='checkbox' name='agree' required style='width:20px;height:20px'> I have read and accept the <a href='/privacy' target='_blank'>Privacy Policy</a></label><small>Your sales & PIN stay private. Only your shop, photos & location are shown to customers.</small></div><button class='btn btn-dark' type='submit'>Create My Shop - FREE</button></form></div></div></div>"
+    h="<div class='hero'><h1>Create Your Shop</h1><div class='card'><div class='card-body'><form method='POST' enctype='multipart/form-data'><label>Business Name</label><input name='name' placeholder='e.g. Neema Salon' required><label>Category</label><select name='cat'><option>Food</option><option>Beauty</option><option>Fashion</option><option>Services</option></select><label>📍 Business Location</label><input name='location' placeholder='e.g. Ruiru Town, Opposite Equity Bank' required><label>WhatsApp Number</label><input name='whatsapp' placeholder='254...' required><label>M-Pesa Till</label><input name='till' placeholder='e.g. 123456'><label>🔒 Set Your Private Dashboard PIN</label><input name='pin' placeholder='e.g. 1234' maxlength='4' required><small>Only YOU will know this PIN.</small><label>Shop Photo 📸</label><div class='upload-box'><label class='upload-btn green' for='cam2'>📸 Take Photo</label><input id='cam2' type='file' name='photo' accept='image/*' capture='environment' onchange='showPreview(this)' style='display:none'><label class='upload-btn' for='file2'>📁 Upload From Files</label><input id='file2' type='file' name='photo' accept='image/*' onchange='showPreview(this)' style='display:none'><img id='preview'><input name='img' placeholder='OR paste photo link'></div><label>Describe business - Or use <a href='/ai-description'>AI Writer ✨</a></label><textarea name='desc' placeholder='What do you sell?'></textarea><label>First Product</label><input name='product' placeholder='e.g. Braiding' required><label>Price</label><input name='price' type='number' placeholder='500' required><div style='background:#f0fdf4;padding:14px;border-radius:12px;margin:10px 0'><label style='display:flex;gap:8px;align-items:center'><input type='checkbox' name='agree' required style='width:20px;height:20px'> I accept the <a href='/privacy' target='_blank'>Privacy Policy</a></label></div><button class='btn btn-dark' type='submit'>Create My Shop - FREE</button></form></div></div></div>"
     return page(h,'+ Create Shop')
 
 if __name__ == '__main__':
