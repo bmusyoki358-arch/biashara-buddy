@@ -311,8 +311,16 @@ def protect_posts():
 
 @app.context_processor
 def inject_globals():
-    return {"csrf": csrf_token, "categories": CATEGORIES, "money": money,
-            "current_user": current_user()}
+    # Template helpers must be injected here because embedded templates call
+    # shop_photo() and product_photo() directly.
+    return {
+        "csrf": csrf_token,
+        "categories": CATEGORIES,
+        "money": money,
+        "current_user": current_user(),
+        "shop_photo": shop_photo,
+        "product_photo": product_photo,
+    }
 
 def current_user():
     uid = session.get("user_id")
@@ -381,18 +389,25 @@ def _row_value(row, key, default=None):
 def shop_photo(shop):
     """Return the seller's uploaded shop cover, or a suitable category photo."""
     uploaded = _row_value(shop, "image", "")
-    if uploaded:
-        return uploaded
+    if isinstance(uploaded, str) and uploaded.strip():
+        return uploaded.strip()
     category = _row_value(shop, "category", "Other")
     return CATEGORY_SHOP_PHOTOS.get(category, CATEGORY_SHOP_PHOTOS["Other"])
 
 def product_photo(product, category=None):
     """Return a product upload or a category-based illustrative fallback image."""
     uploaded = _row_value(product, "image", "")
-    if uploaded:
-        return uploaded
+    if isinstance(uploaded, str) and uploaded.strip():
+        return uploaded.strip()
     category = category or _row_value(product, "category", "Other")
     return CATEGORY_PRODUCT_PHOTOS.get(category, CATEGORY_PRODUCT_PHOTOS["Other"])
+
+
+# Make photo helpers available to all embedded Jinja templates.
+app.jinja_env.globals.update(
+    shop_photo=shop_photo,
+    product_photo=product_photo,
+)
 
 
 def clean_phone(value):
