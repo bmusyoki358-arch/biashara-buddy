@@ -51,7 +51,7 @@ EMBEDDED_TEMPLATES["product.html"] = EMBEDDED_TEMPLATES["product.html"].replace(
 )
 EMBEDDED_TEMPLATES["customer_account.html"] = EMBEDDED_TEMPLATES["customer_account.html"].replace(
     "<section class=\"section\"><h2>Your order history</h2>",
-    "<div class=\"chips\"><a class=\"chip\" href=\"{{ url_for('wishlist') }}\">♡ My wishlist</a><a class=\"chip\" href=\"{{ url_for('cart_view') }}\">🛒 Shopping cart</a></div><section class=\"section\"><h2>Your order history</h2>"
+    "<div class=\"chips\"><a class=\"chip\" href=\"{{ url_for('wishlist') }}\">♡ My wishlist</a></div><section class=\"section\"><h2>Your order history</h2>"
 )
 EMBEDDED_TEMPLATES["customer_account.html"] = EMBEDDED_TEMPLATES["customer_account.html"].replace(
     "<td><span class=\"badge\">{{ o.status }}</span></td><td>{{ o.created_at[:10] }}</td>",
@@ -77,7 +77,7 @@ EMBEDDED_TEMPLATES["seller.html"] = EMBEDDED_TEMPLATES["seller.html"].replace(
 
 EMBEDDED_TEMPLATES["base.html"] = EMBEDDED_TEMPLATES["base.html"].replace(
     """<a href="{{ url_for('home') }}">Explore</a><a href="{{ url_for('discover') }}">Products</a>""",
-    """<a href="{{ url_for('home') }}">Explore</a><a href="{{ url_for('discover') }}">Products</a><a href="{{ url_for('cart_view') }}">Cart{% if session.get('cart') %} ({{ session.get('cart')|length }}){% endif %}</a>"""
+    """<a href="{{ url_for('home') }}">Explore</a><a href="{{ url_for('discover') }}">Products</a>"""
 )
 EMBEDDED_TEMPLATES["base.html"] = EMBEDDED_TEMPLATES["base.html"].replace(
     """<a href="{{ url_for('customer_account') }}">My orders</a>""",
